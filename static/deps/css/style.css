@@ -1,0 +1,56 @@
+.carousel {
+  height: 600px;
+  overflow: hidden; /* Обрезание контента, выходящего за пределы */
+  margin: auto;
+}
+
+.carousel img {
+  object-fit: cover; /* Заполнение изображения внутри блока */
+  height: 100%; /* Высота 100% блока */
+  width: 100%; /* Ширина 100% блока */
+}
+
+.carousel-control {
+  top: 50%; /* По вертикали посередине */
+}
+
+.img-card {
+  height: 64.5vh; 
+  overflow: hidden; /* Обрезать содержимое, если оно не помещается в заданной высоте */
+}
+
+@keyframes fadeIn {
+  from {
+    transform: translateY(50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+.fade-in {
+  animation: 0.75s both fadeIn;
+}
+
+#vk_widget,
+#vk_groups {
+  max-width: 100% !important;
+}
+
+.amountTable {
+width: 20%;
+}
+
+/* Отмена стандартного цвета автозаполнения Chrome */
+input:-webkit-autofill,
+input:-webkit-autofill:hover, 
+input:-webkit-autofill:focus, 
+input:-webkit-autofill:active {
+    /* Плавный переход цвета фона в прозрачный */
+    -webkit-transition: background-color 5000s ease-in-out 0s;
+    transition: background-color 5000s ease-in-out 0s;
+    
+    /* Цвет текста при автозаполнении */
+    -webkit-text-fill-color: #4f4f4f !important;
+}

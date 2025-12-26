@@ -1,0 +1,258 @@
+{% extends "main/base.html" %}
+{% load static %}
+
+{% block content %}
+<main>  
+  <div class="container mt-5">
+    <section class="text-center">
+        <div class="row justify-content-around">
+          <div class="col-md-6 mb-4 mt-5"> 
+            <div class="card fade-in">
+              <div class="card-header text-center"><h3 class="card-title mt-2">Профиль</h3></div>
+              <div class="card-body">
+
+                <div class="form-outline" data-mdb-input-init>
+                  <input type="text" class="form-control" id="validationDefault01" value="" required />
+                  <label for="validationDefault01" class="form-label">Имя</label>
+                </div>
+
+                <div class="form-outline mt-3" data-mdb-input-init>
+                  <input type="text" class="form-control" id="validationDefault01" value="" required />
+                  <label for="validationDefault01" class="form-label">Фамилия</label>
+                </div>
+
+                <div class="form-outline mt-3" data-mdb-input-init>
+                  <input type="text" class="form-control" id="validationDefault01" value="" required />
+                  <label for="validationDefault01" class="form-label">Логин</label>
+                </div>
+
+                <div class="form-outline mt-3" data-mdb-input-init>
+                  <input type="text" class="form-control" id="validationDefault01" value="" required />
+                  <label for="validationDefault01" class="form-label">E-mail</label>
+                </div>
+                
+                <div class="form-outline mt-3" data-mdb-input-init>
+                  <input type="password" class="form-control" id="validationDefault01" value="" required />
+                  <label for="validationDefault01" class="form-label">Пароль</label>
+                </div>
+
+                
+
+                <a href="#" class="btn btn-primary mt-3" data-mdb-ripple-init>Сохранить</a>
+              </div>
+              <!-- <div class="card-footer text-muted">
+                  <a href="#">Забыли пароль?</a> | <a href="registration.html">Создать аккаунт</a>
+              </div> -->
+
+
+            </div>
+          </div>
+
+          <div class="col-md-6 mb-4 mt-5"> 
+            <div class="card fade-in">
+              <div class="card-header text-center"><h3 class="card-title mt-2">Корзина</h3></div>
+              <table class="table table-striped table-bordered align-middle text-center">
+                <thead>
+                  <tr>
+                    <th scope="col" style="width: 45%;">Наименование</th>
+                    <th scope="col" style="width: 30%;">Количество</th>
+                    <th scope="col">Цена</th>
+                    
+                  </tr>
+                </thead>
+                <tbody class="table-group-divider table-divider-color">
+                  <tr class="fade-in">
+                    <th scope="row">KDY93328Z</th>
+                    <td>
+                        <div class="input-group">
+                        <input type="number" id="typeNumber" class="form-control w-25" placeholder="" min="0" step="1"/>
+                        <buttontype="button" class="btn btn-primary" data-mdb-ripple-init>
+                            <i class="fas fa-trash-can"></i>
+                        </button>
+                      </div>
+                    </td>
+                    <td>199 ₽</td>
+                    
+                  </tr>
+                  <tr class="fade-in">
+                    <th scope="row">8E0927317A</th>
+                    <td class="amountTable">
+                        <div class="input-group">
+                        <input type="number" id="typeNumber" class="form-control w-25" placeholder="" min="0" step="1"/>
+                        <buttontype="button" class="btn btn-primary" data-mdb-ripple-init>
+                            <i class="fas fa-trash-can"></i>
+                        </button>
+                      </div>
+                    </td>
+                    <td>6546 ₽</td>
+                    
+                  </tr>
+                  <tr class="fade-in">
+                    <th scope="row">4B0614145</th>
+                    <td class="amountTable">
+                        <div class="input-group">
+                        <input type="number" id="typeNumber" class="form-control w-25" placeholder="" min="0" step="1"/>
+                        <buttontype="button" class="btn btn-primary" data-mdb-ripple-init>
+                            <i class="fas fa-trash-can"></i>
+                        </button>
+                      </div>
+                    </td>
+                    <td>1546 ₽</td>
+                  </tr>
+                </tbody>
+              </table>
+            
+                <div class="card-footer">
+                    <p class="float-left mt-2">Итого <strong>1</strong> товар(а) на сумму</p>
+                    <h4 class="float-left"><strong>1234 ₽</strong></h4>
+                    <a href="create_order.html"><button type="button" class="btn btn-primary mt-2 mb-2" data-mdb-ripple-init>Оформить заказ</button></a>
+                </div>
+                
+            </div>
+          </div>
+
+        </div> 
+
+        <div class="row justify-content-center">
+            <div class="mb-4"> 
+              <div class="card fade-in">
+                <div class="card-header text-center"><h3 class="card-title mt-2">Заказы</h3></div>
+                <div class="accordion">
+                  <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                      <button data-mdb-collapse-init class="accordion-button collapsed" type="button"
+                        data-mdb-target="#panelsStayOpen-collapseOne" aria-expanded="false" aria-controls="panelsStayOpen-collapseOne">
+                        Заказ № 256 - 09 сентября 2024 9:04 | Статус:<strong class="mx-2"> В обработке</strong>
+                      </button>
+                    </h2>
+                    <div id="panelsStayOpen-collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne">
+                      <div class="accordion-body">
+                        <table class="table table-striped table-bordered align-middle text-center">
+                          <thead>
+                            <tr>
+                              <th scope="col">Товар</th>
+                              <th scope="col">Количество</th>
+                              <th scope="col">Цена</th>
+                              <th scope="col">Стоимость</th>
+                              
+                            </tr>
+                          </thead>
+                          <tbody class="table-group-divider table-divider-color">
+                            <tr class="fade-in">
+                              <th scope="row">KDY93328Z</th>
+                              <td>
+                                  1
+                              </td>
+                              <td>199 ₽</td>
+                              <td>199 ₽</td>
+                            </tr>
+                            <tr class="fade-in">
+                              <th scope="row">8E0927317A</th>
+                              <td>
+                                  2
+                              </td>
+                              <td>6546 ₽</td>
+                              <td>6546 ₽</td>
+                            </tr>
+                            <tr class="fade-in">
+                              <th scope="row">4B0614145</th>
+                              <td class="amountTable">
+                                  3
+                              </td>
+                              <td>1546 ₽</td>
+                              <td>1546 ₽</td>
+                            </tr>
+                          </tbody>
+                        </table>
+                        <div class="d-flex">
+                          <p><strong>Итого: </strong></p>
+                          <p class="mx-2"><strong>17,929 ₽</strong></p>
+                        </div>
+                      </div>
+                    </div>
+                  </div> 
+                  <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingTwo">
+                      <button data-mdb-collapse-init class="accordion-button collapsed" type="button"
+                        data-mdb-target="#panelsStayOpen-collapseTwo" aria-expanded="false"
+                        aria-controls="panelsStayOpen-collapseTwo">
+                        Заказ № 256 - 09 сентября 2023 9:04 | Статус:<strong class="mx-2"> Получен</strong>
+                      </button>
+                    </h2>
+                    <div id="panelsStayOpen-collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo">
+                      <div class="accordion-body">
+                        <table class="table table-striped table-bordered align-middle text-center">
+                          <thead>
+                            <tr>
+                              <th scope="col">Товар</th>
+                              <th scope="col">Количество</th>
+                              <th scope="col">Цена</th>
+                              <th scope="col">Стоимость</th>
+                              
+                            </tr>
+                          </thead>
+                          <tbody class="table-group-divider table-divider-color">
+                            <tr class="fade-in">
+                              <th scope="row">KDY93328Z</th>
+                              <td>
+                                  1
+                              </td>
+                              <td>199 ₽</td>
+                              <td>199 ₽</td>
+                            </tr>
+                            <tr class="fade-in">
+                              <th scope="row">8E0927317A</th>
+                              <td>
+                                  2
+                              </td>
+                              <td>6546 ₽</td>
+                              <td>6546 ₽</td>
+                            </tr>
+                            <tr class="fade-in">
+                              <th scope="row">4B0614145</th>
+                              <td class="amountTable">
+                                  3
+                              </td>
+                              <td>1546 ₽</td>
+                              <td>1546 ₽</td>
+                            </tr>
+                          </tbody>
+                        </table>
+                        <div class="d-flex">
+                          <p><strong>Итого: </strong></p>
+                          <p class="mx-2"><strong>17,929 ₽</strong></p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  
+                </div>
+                
+              </div>
+              </div>
+        </div>
+
+    </section>
+    </div>
+    
+    
+  <!-- <div class="container mt-5 mb-3">
+
+    <div class="row">
+        <div class="container mt-5">
+            <div class="row justify-content-center">
+                <div class=" bg-body-tertiary mb-4 mx-2 rounded custom-shadow">
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+    
+  </div> -->
+
+
+</main>
+{% endblock content %}
+    
+

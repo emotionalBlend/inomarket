@@ -1,0 +1,139 @@
+{% extends "main/base.html" %}
+{% load static %}
+
+
+
+{% block carousel %}
+<div id="carouselControls" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-inner mt-4">
+    <div class="carousel-item active">
+      <img
+        src="https://tomsk.avtomoe.com/alpha/hs/amoemarket/imgnews/1f5712b2-164d-11ee-8e0e-00155d01420b.png"
+        class="d-block w-100"
+        alt="Работаем ежедневно"
+      />
+    </div>
+    <div class="carousel-item">
+      <img
+        src="https://tomsk.avtomoe.com/alpha/hs/amoemarket/imgnews/f94227e4-164c-11ee-8e0e-00155d01420b.png"
+        class="d-block w-100"
+        alt="Работаем ежедневно"
+      />
+    </div>
+
+  </div>
+  <button
+    class="carousel-control-prev"
+    type="button"
+    data-bs-target="#carouselControls"
+    data-bs-slide="prev"
+  >
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button
+    class="carousel-control-next"
+    type="button"
+    data-bs-target="#carouselControls"
+    data-bs-slide="next"
+  >
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+{% endblock carousel %}
+    
+{% block content %}
+<div class="container">
+  <nav
+    class="navbar navbar-expand-lg navbar-light bg-body-tertiary mt-1 mb-3 fade-in"
+  >
+    <!-- Container wrapper -->
+    <div class="container-fluid">
+      <!-- Toggle button -->
+      <button
+        data-mdb-collapse-init
+        class="navbar-toggler"
+        type="button"
+        data-mdb-target="#nextNav"
+        aria-controls="nextNav"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <i class="fas fa-bars"></i>
+      </button>
+
+      
+      <!-- Right elements -->
+      <div class="d-flex align-items-center">
+        <form class="form-inline" id="search-form" method="get">
+          <div class="input-group md-form my-0 mx-3">
+            {% comment %} <input type="text" id="search-input" class="form-control mr-sm-2" placeholder="Поиск" aria-label="Search"/> {% endcomment %}
+            {{ form.query }}
+            <button type="submit" class="btn btn-primary" data-mdb-ripple-init>
+              <i class="fas fa-magnifying-glass"></i>
+                </button>
+          </div>
+        </form>
+      </div>
+      <!-- Right elements -->
+      <!-- Collapsible wrapper -->
+    </div>
+    <!-- Container wrapper -->
+  </nav>
+
+  <section class="text-center mb-4">
+    
+    <div class="card bg-body-tertiary">
+      <div class="card-body">
+          {% if products %}
+          <table class="table table-striped table-bordered align-middle" id="product-table">
+              <thead>
+                  <tr>
+                      <th scope="col" style="width: 50%">Наименование</th>
+                      <th scope="col">Наличие</th>
+                      <th scope="col">Цена</th>
+                      <th scope="col" style="width: 20%">В корзину</th>
+                  </tr>
+              </thead>
+              <tbody class="table-group-divider table-divider-color">
+                  {% for product in products %}
+                  <tr class="fade-in">
+                      <th scope="row"><a href="#">{{ product.product_name }}</a></th>
+                      <td>{{ product.stock_quantity }}</td>
+                      <td>{{ product.price }}₽</td>
+                      <td>
+                          <form action="{% url 'cart:cart_add' product.product_id %}" method="post" class="d-flex">
+                              {% csrf_token %}
+                              <input type="number" 
+                                     name="quantity" 
+                                     class="form-control w-50 me-2" 
+                                     value="1" 
+                                     min="1" 
+                                     max="{{ product.stock_quantity }}"
+                                     step="1">
+                              <button type="submit" class="btn btn-primary" data-mdb-ripple-init>
+                                  <i class="fas fa-cart-plus"></i>
+                              </button>
+                          </form>
+                      </td>
+                  </tr>
+                  {% endfor %}
+              </tbody>
+          </table>
+          {% else %}
+          <p class="text-center py-4">Нет найденных товаров.</p>
+          {% endif %}
+      </div>
+  </div>
+    
+
+    
+  </section>
+</div>
+{% endblock content %}
+
+
+      
+
+
