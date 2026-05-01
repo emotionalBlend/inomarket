@@ -1,0 +1,130 @@
+{% extends "main/base.html" %}
+
+{% block content %}
+<main>
+  <div class="container mt-5">
+    <section class="mb-4">
+      <div class="row">
+        <div class="mt-5">
+
+          <!-- Заголовок -->
+          <div class="text-center mb-4">
+            <h2 class="fw-bold">О компании</h2>
+            <p class="text-muted">Автолайн — ваш надёжный партнёр в мире автозапчастей</p>
+          </div>
+
+          <div class="row g-4">
+
+            <!-- О компании -->
+            <div class="col-md-8">
+              <div class="card bg-body-tertiary fade-in h-100">
+                <div class="card-header">
+                  <h5 class="card-title mt-1 mb-1">
+                    <i class="fas fa-building me-2"></i>Кто мы
+                  </h5>
+                </div>
+                <div class="card-body">
+                  <p>
+                    «Автолайн» — магазин автозапчастей и автотоваров в Томске, специализирующийся
+                    на комплектующих для иностранных автомобилей. Мы работаем с 2015 года и за это
+                    время помогли тысячам автовладельцев поддерживать свои машины в отличном состоянии.
+                  </p>
+                  <p>
+                    В нашем ассортименте — запчасти для двигателя, тормозной системы, подвески,
+                    электрики и кузова для большинства популярных марок: Toyota, Honda, Nissan,
+                    Hyundai, Kia, BMW, Mercedes-Benz, Volkswagen, Audi и других.
+                  </p>
+                  <p class="mb-0">
+                    Мы работаем как с физическими лицами, так и с автосервисами и корпоративными
+                    клиентами. При необходимости оформляем заявки на отсутствующие позиции и
+                    осуществляем поставку под заказ.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Режим работы -->
+            <div class="col-md-4">
+              <div class="card bg-body-tertiary fade-in h-100">
+                <div class="card-header">
+                  <h5 class="card-title mt-1 mb-1">
+                    <i class="fas fa-clock me-2"></i>Режим работы
+                  </h5>
+                </div>
+                <div class="card-body">
+                  <table class="table table-borderless mb-0">
+                    <tbody>
+                      <tr>
+                        <td class="text-muted">Пн — Пт</td>
+                        <td class="fw-bold">9:00 — 19:00</td>
+                      </tr>
+                      <tr>
+                        <td class="text-muted">Суббота</td>
+                        <td class="fw-bold">10:00 — 17:00</td>
+                      </tr>
+                      <tr>
+                        <td class="text-muted">Воскресенье</td>
+                        <td class="fw-bold text-danger">Выходной</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <hr>
+                  <p class="mb-0 small text-muted">
+                    <i class="fas fa-map-marker-alt me-1"></i>
+                    г. Томск, ул. Карташова, 31
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Преимущества -->
+            <div class="col-12">
+              <div class="card bg-body-tertiary fade-in">
+                <div class="card-header">
+                  <h5 class="card-title mt-1 mb-1">
+                    <i class="fas fa-star me-2"></i>Почему выбирают нас
+                  </h5>
+                </div>
+                <div class="card-body">
+                  <div class="row g-3">
+                    <div class="col-md-3 text-center">
+                      <i class="fas fa-box-open fa-2x mb-2 text-primary"></i>
+                      <h6 class="fw-bold">Широкий ассортимент</h6>
+                      <p class="small text-muted mb-0">
+                        Тысячи наименований запчастей для иномарок в наличии и под заказ
+                      </p>
+                    </div>
+                    <div class="col-md-3 text-center">
+                      <i class="fas fa-shield-halved fa-2x mb-2 text-primary"></i>
+                      <h6 class="fw-bold">Гарантия качества</h6>
+                      <p class="small text-muted mb-0">
+                        Поставляем только оригинальные детали и запчасти проверенных брендов
+                      </p>
+                    </div>
+                    <div class="col-md-3 text-center">
+                      <i class="fas fa-truck fa-2x mb-2 text-primary"></i>
+                      <h6 class="fw-bold">Быстрая доставка</h6>
+                      <p class="small text-muted mb-0">
+                        Доставка по Томску в день заказа, по области — в течение 1–2 дней
+                      </p>
+                    </div>
+                    <div class="col-md-3 text-center">
+                      <i class="fas fa-headset fa-2x mb-2 text-primary"></i>
+                      <h6 class="fw-bold">Консультация</h6>
+                      <p class="small text-muted mb-0">
+                        Наши специалисты помогут подобрать нужную деталь по VIN или описанию
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- /row -->
+
+        </div><!-- /mt-5 -->
+      </div><!-- /row -->
+    </section>
+  </div><!-- /container -->
+</main>
+{% endblock content %}

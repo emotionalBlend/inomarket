@@ -1,21 +1,9 @@
-from itertools import product
 from django.db import models
 from django.contrib.auth.models import AbstractBaseUser, BaseUserManager, PermissionsMixin
 from django.utils.translation import gettext_lazy as _
 from django.contrib.auth import get_user_model
 from decimal import Decimal
 
-# class Product(models.Model):
-#     name = models.CharField(max_length=150, unique=True)
-#     slug = models.SlugField(max_length=200, unique=True, blank=True, null=True, verbose_name='URL')
-#     quantity = models.PositiveIntegerField(default= 0)
-#     price = models.DecimalField(default=0.00, max_digits=7, decimal_places=2)
-
-#     class Meta:
-#         db_table: 'product'
-
-#     def __str__(self):
-#         return self.name
 
 class UserManager(BaseUserManager):
     def create_user(self, username, email, password=None, **extra_fields):
@@ -62,28 +50,33 @@ class User(AbstractBaseUser, PermissionsMixin):
         return self.first_name
 
 
-class Cart(models.Model):
-    cart_id = models.AutoField(primary_key=True)
-    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='carts')
+class CarBrand(models.Model):
+    brand_id = models.AutoField(primary_key=True)
+    brand_name = models.CharField(max_length=100, unique=True)
 
     class Meta:
-        db_table = 'cart'
+        db_table = 'car_brand'
+        ordering = ['brand_name']
+        verbose_name = 'Марка автомобиля'
+        verbose_name_plural = 'Марки автомобилей'
 
     def __str__(self):
-        return f'Cart {self.cart_id} of {self.user.username}'
+        return self.brand_name
 
 
-class CartItem(models.Model):
-    cart_item_id = models.AutoField(primary_key=True)
-    product = models.ForeignKey('Product', on_delete=models.CASCADE)
-    cart = models.ForeignKey(Cart, on_delete=models.CASCADE, related_name='cart_items')
-    quantity = models.PositiveIntegerField()
+class CarModel(models.Model):
+    model_id = models.AutoField(primary_key=True)
+    model_name = models.CharField(max_length=100)
+    brand = models.ForeignKey(CarBrand, on_delete=models.CASCADE, related_name='car_models')
 
     class Meta:
-        db_table = 'cart_item'
+        db_table = 'car_model'
+        ordering = ['brand', 'model_name']
+        verbose_name = 'Модель автомобиля'
+        verbose_name_plural = 'Модели автомобилей'
 
     def __str__(self):
-        return f'Item {self.product.name} in cart {self.cart.cart_id}'
+        return f"{self.brand.brand_name} {self.model_name}"
 
 
 class Product(models.Model):
@@ -95,6 +88,10 @@ class Product(models.Model):
     category = models.ForeignKey('Category', on_delete=models.CASCADE, related_name='products')
     description = models.TextField(blank=True, null=True)
     image = models.ImageField(upload_to='products/', blank=True, null=True)
+    compatible_cars = models.ManyToManyField(
+        CarModel, blank=True, related_name='products',
+        verbose_name='Совместимые автомобили'
+    )
 
     class Meta:
         db_table = 'product'
@@ -102,8 +99,6 @@ class Product(models.Model):
     def __str__(self):
         return self.product_name
 
-
-User = get_user_model()
 
 class Order(models.Model):
     DELIVERY_CHOICES = [
@@ -168,17 +163,7 @@ class Order(models.Model):
     def __str__(self):
         return f'Заказ №{self.order_id} от {self.created_at.strftime("%d.%m.%Y")}'
 
-    def save(self, *args, **kwargs):
-        # Автоматический расчет общей суммы при сохранении
-        if not self.pk:  # Если это новый заказ
-            super().save(*args, **kwargs)  # Сначала сохраняем, чтобы получить ID
-        self.total_price = sum(item.get_cost() for item in self.items.all())
-        super().save(*args, **kwargs)
-    
     def get_total_cost(self):
-        """
-        Метод для динамического расчета стоимости
-        """
         return sum(item.price * item.quantity for item in self.items.all())
 
 
@@ -190,8 +175,9 @@ class OrderItem(models.Model):
         verbose_name='Заказ'
     )
     product = models.ForeignKey(
-        'Product', 
-        on_delete=models.PROTECT,
+        'Product',
+        on_delete=models.SET_NULL,
+        null=True,
         related_name='order_items',
         verbose_name='Товар'
     )
@@ -211,9 +197,12 @@ class OrderItem(models.Model):
         verbose_name_plural = 'Элементы заказа'
 
     def __str__(self):
-        return f'{self.quantity} x {self.product.product_name} (заказ №{self.order.order_id})'
+        product_name = self.product.product_name if self.product else 'Удалённый товар'
+        return f'{self.quantity} x {product_name} (заказ №{self.order.order_id})'
 
     def get_cost(self):
+        if self.price is None or self.quantity is None:
+            return Decimal('0.00')
         return self.price * self.quantity
 
 
@@ -251,14 +240,21 @@ class Category(models.Model):
 
 
 class Backorder(models.Model):
+    STATUS_CHOICES = [
+        ('pending', 'Ожидает'),
+        ('ordered', 'Заказан'),
+        ('received', 'Получен'),
+        ('cancelled', 'Отменён'),
+    ]
+
     backorder_id = models.AutoField(primary_key=True)
     product = models.ForeignKey(Product, on_delete=models.CASCADE)
     quantity = models.PositiveIntegerField()
-    status = models.CharField(max_length=20)
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='pending')
     request_date = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         db_table = 'backorder'
 
     def __str__(self):
-        return f'Backorder {self.backorder_id} for {self.product.name}'
+        return f'Backorder {self.backorder_id} for {self.product.product_name}'

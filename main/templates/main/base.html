@@ -30,6 +30,7 @@
     />
     <!-- MDB -->
     <link rel="stylesheet" href="{% static "deps/css/mdb.min.css" %}" />
+    {% block extra_css %}{% endblock extra_css %}
   </head>
   <body>
     
@@ -55,7 +56,7 @@
         <!-- Collapsible wrapper -->
         <div class="collapse navbar-collapse" id="navbarSupportedContent">
           <!-- Navbar brand -->
-          <a class="navbar-brand" href="{% url "main:index" %}">Иномаркет</a>
+          <a class="navbar-brand" href="{% url "main:index" %}">Автолайн</a>
           <!-- Left links -->
           <ul class="navbar-nav me-auto mb-2 mb-lg-0">
             <li class="nav-item">
@@ -65,7 +66,7 @@
               <a class="nav-link" href="{% url "main:contact" %}">Контакты</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" href="{% url "main:about" %}">Оплата</a>
+              <a class="nav-link" href="{% url "main:payment" %}">Оплата</a>
             </li>
           </ul>
           <!-- Left links -->
@@ -77,33 +78,13 @@
           <!-- Icon -->
           <a class="text-reset me-3" href="{% url "cart:cart_detail" %}">
             <i class="fas fa-shopping-cart"></i>
+            {% if cart|length > 0 %}
+              <span class="badge rounded-pill badge-notification bg-danger">{{ cart|length }}</span>
+            {% endif %}
           </a>
 
           {% if user.is_authenticated %}
           <!-- Для авторизованных пользователей -->
-          <!-- Notifications -->
-          <div class="dropdown">
-            <a
-              data-mdb-dropdown-init
-              class="text-reset me-3 dropdown-toggle hidden-arrow"
-              href="#"
-              id="navbarDropdownMenuLink"
-              role="button"
-              aria-expanded="false"
-            >
-              <i class="fas fa-bell"></i>
-              <span class="badge rounded-pill badge-notification bg-danger">1</span>
-            </a>
-            <ul
-              class="dropdown-menu dropdown-menu-end"
-              aria-labelledby="navbarDropdownMenuLink"
-            >
-              <li><a class="dropdown-item" href="#">Some news</a></li>
-              <li><a class="dropdown-item" href="#">Another news</a></li>
-              <li><a class="dropdown-item" href="#">Something else here</a></li>
-            </ul>
-          </div>
-  
           <!-- Avatar dropdown -->
           <div class="dropdown">
             <a
@@ -114,13 +95,7 @@
               role="button"
               aria-expanded="false"
             >
-              <img
-                src="{% static "deps/img/avatar.webp" %}"
-                class="rounded-circle"
-                height="25"
-                alt="User Profile"
-                loading="lazy"
-              />
+              <i class="fas fa-circle-user fa-lg" style="color: white;"></i>
             </a>
             <ul
               class="dropdown-menu dropdown-menu-end"
@@ -196,7 +171,7 @@
             <div class="col-md-3 col-lg-4 col-xl-3 mx-auto mb-4">
               <!-- Content -->
               <a class="navbar-brand mt-lg-0 mb-4" href="index.html">
-                <h3>Иномаркет</h3>
+                <h3>Автолайн</h3>
               </a>
               <p>
                 Магазин автозапчастей и автотоваров
@@ -261,6 +236,7 @@
     <script type="text/javascript" src="{% static "deps/js/mdb.umd.min.js" %}"></script>
     <!-- Custom scripts -->
     <script type="text/javascript"></script>
+    {% block scripts %}{% endblock scripts %}
     {% if messages %}
     <script>
         {% for message in messages %}

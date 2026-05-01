@@ -1,0 +1,184 @@
+{% extends "main/base.html" %}
+
+{% block content %}
+<main>
+  <div class="container mt-5">
+    <section class="mb-4">
+      <div class="row">
+        <div class="mt-5">
+
+          <!-- Заголовок -->
+          <div class="text-center mb-4">
+            <h2 class="fw-bold">Оплата и доставка</h2>
+            <p class="text-muted">Удобные способы оплаты и получения заказа</p>
+          </div>
+
+          <div class="row g-4">
+
+            <!-- Способы оплаты -->
+            <div class="col-md-6">
+              <div class="card bg-body-tertiary fade-in h-100">
+                <div class="card-header">
+                  <h5 class="card-title mt-1 mb-1">
+                    <i class="fas fa-credit-card me-2"></i>Способы оплаты
+                  </h5>
+                </div>
+                <div class="card-body">
+
+                  <div class="d-flex align-items-start mb-3">
+                    <i class="fas fa-money-bill-wave fa-lg text-success me-3 mt-1"></i>
+                    <div>
+                      <h6 class="fw-bold mb-1">Наличными</h6>
+                      <p class="text-muted small mb-0">
+                        Оплата наличными при получении в магазине или курьеру при доставке.
+                        Сдача всегда есть.
+                      </p>
+                    </div>
+                  </div>
+
+                  <hr class="my-2">
+
+                  <div class="d-flex align-items-start mb-3">
+                    <i class="fas fa-credit-card fa-lg text-primary me-3 mt-1"></i>
+                    <div>
+                      <h6 class="fw-bold mb-1">Банковской картой</h6>
+                      <p class="text-muted small mb-0">
+                        Принимаем карты Visa, MasterCard, МИР. Оплата онлайн при оформлении
+                        заказа или через терминал в магазине.
+                      </p>
+                    </div>
+                  </div>
+
+                  <hr class="my-2">
+
+                  <div class="d-flex align-items-start">
+                    <i class="fas fa-mobile-screen fa-lg text-warning me-3 mt-1"></i>
+                    <div>
+                      <h6 class="fw-bold mb-1">Переводом на карту</h6>
+                      <p class="text-muted small mb-0">
+                        Оплата переводом по реквизитам после подтверждения заказа менеджером.
+                        Реквизиты высылаются на email или по телефону.
+                      </p>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+
+            <!-- Доставка -->
+            <div class="col-md-6">
+              <div class="card bg-body-tertiary fade-in h-100">
+                <div class="card-header">
+                  <h5 class="card-title mt-1 mb-1">
+                    <i class="fas fa-truck me-2"></i>Доставка
+                  </h5>
+                </div>
+                <div class="card-body">
+
+                  <div class="d-flex align-items-start mb-3">
+                    <i class="fas fa-store fa-lg text-success me-3 mt-1"></i>
+                    <div>
+                      <h6 class="fw-bold mb-1">Самовывоз — бесплатно</h6>
+                      <p class="text-muted small mb-0">
+                        Забрать заказ можно в магазине по адресу: г. Томск, ул. Карташова, 31.
+                        Готовность заказа подтверждается звонком или сообщением.
+                      </p>
+                    </div>
+                  </div>
+
+                  <hr class="my-2">
+
+                  <div class="d-flex align-items-start mb-3">
+                    <i class="fas fa-map-location-dot fa-lg text-primary me-3 mt-1"></i>
+                    <div>
+                      <h6 class="fw-bold mb-1">Доставка по Томску</h6>
+                      <p class="text-muted small mb-0">
+                        Курьерская доставка по городу в день заказа (при оформлении до 14:00)
+                        или на следующий день. Стоимость доставки — от 200 ₽.
+                      </p>
+                    </div>
+                  </div>
+
+                  <hr class="my-2">
+
+                  <div class="d-flex align-items-start">
+                    <i class="fas fa-box fa-lg text-warning me-3 mt-1"></i>
+                    <div>
+                      <h6 class="fw-bold mb-1">Доставка по России</h6>
+                      <p class="text-muted small mb-0">
+                        Отправляем транспортными компаниями СДЭК, Деловые Линии и Почтой России.
+                        Стоимость и сроки рассчитываются индивидуально.
+                      </p>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+
+            <!-- Возврат и обмен -->
+            <div class="col-md-6">
+              <div class="card bg-body-tertiary fade-in h-100">
+                <div class="card-header">
+                  <h5 class="card-title mt-1 mb-1">
+                    <i class="fas fa-rotate-left me-2"></i>Возврат и обмен
+                  </h5>
+                </div>
+                <div class="card-body">
+                  <p>
+                    Возврат и обмен товара надлежащего качества осуществляется в течение
+                    <strong>14 дней</strong> с момента покупки при сохранении товарного вида
+                    и упаковки.
+                  </p>
+                  <p class="mb-0">
+                    Товар ненадлежащего качества возвращается в течение гарантийного срока.
+                    Для оформления возврата свяжитесь с нами по телефону или email.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Важная информация -->
+            <div class="col-md-6">
+              <div class="card bg-body-tertiary fade-in h-100">
+                <div class="card-header">
+                  <h5 class="card-title mt-1 mb-1">
+                    <i class="fas fa-circle-info me-2"></i>Важная информация
+                  </h5>
+                </div>
+                <div class="card-body">
+                  <ul class="list-unstyled mb-0">
+                    <li class="mb-2">
+                      <i class="fas fa-check text-success me-2"></i>
+                      Заказы принимаются круглосуточно через сайт
+                    </li>
+                    <li class="mb-2">
+                      <i class="fas fa-check text-success me-2"></i>
+                      Подтверждение заказа — в рабочие часы магазина
+                    </li>
+                    <li class="mb-2">
+                      <i class="fas fa-check text-success me-2"></i>
+                      Цены на сайте указаны с учётом НДС
+                    </li>
+                    <li class="mb-2">
+                      <i class="fas fa-check text-success me-2"></i>
+                      Оплата заказа фиксирует цену на момент оформления
+                    </li>
+                    <li>
+                      <i class="fas fa-check text-success me-2"></i>
+                      Чек и гарантийный талон выдаются при получении
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- /row -->
+
+        </div><!-- /mt-5 -->
+      </div><!-- /row -->
+    </section>
+  </div><!-- /container -->
+</main>
+{% endblock content %}

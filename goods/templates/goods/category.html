@@ -1,0 +1,79 @@
+{% extends "main/base.html" %}
+{% load static %}
+
+{% block content %}
+<main>
+  <div class="container mt-5">
+    <section class="mb-4">
+      <div class="row">
+        <div class="mt-5">
+
+  <nav class="navbar navbar-expand-lg navbar-light bg-body-tertiary mb-3 fade-in">
+    <div class="container-fluid">
+      <span class="navbar-brand mb-0 h5">
+        <i class="fas fa-tag me-2"></i>{{ category.category_name }}
+      </span>
+      <a href="{% url 'main:index' %}" class="btn btn-outline-primary btn-sm" data-mdb-ripple-init>
+        <i class="fas fa-arrow-left me-1"></i> Весь каталог
+      </a>
+    </div>
+  </nav>
+
+  <section class="text-center mb-4">
+    <div class="card bg-body-tertiary">
+      <div class="card-body">
+        {% if products %}
+        <table class="table table-striped table-bordered align-middle" id="product-table">
+          <thead>
+            <tr>
+              <th scope="col" style="width: 50%">Наименование</th>
+              <th scope="col">Наличие</th>
+              <th scope="col">Цена</th>
+              <th scope="col" style="width: 20%">В корзину</th>
+            </tr>
+          </thead>
+          <tbody class="table-group-divider table-divider-color">
+            {% for product in products %}
+            <tr class="fade-in">
+              <th scope="row">
+                <a href="{% url 'catalog:product_detail' product.product_id %}">{{ product.product_name }}</a>
+              </th>
+              <td>{{ product.stock_quantity }}</td>
+              <td>{{ product.price }}₽</td>
+              <td>
+                {% if product.stock_quantity > 0 %}
+                <form action="{% url 'cart:cart_add' product.product_id %}" method="post" class="d-flex">
+                  {% csrf_token %}
+                  <input type="number"
+                         name="quantity"
+                         class="form-control w-50 me-2"
+                         value="1"
+                         min="1"
+                         max="{{ product.stock_quantity }}"
+                         step="1">
+                  <input type="hidden" name="update" value="false">
+                  <button type="submit" class="btn btn-primary" data-mdb-ripple-init>
+                    <i class="fas fa-cart-plus"></i>
+                  </button>
+                </form>
+                {% else %}
+                <span class="badge bg-danger">Нет в наличии</span>
+                {% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% else %}
+        <p class="text-center py-4">В этой категории пока нет товаров.</p>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+        </div><!-- /mt-5 -->
+      </div><!-- /row -->
+    </section>
+  </div><!-- /container -->
+</main>
+{% endblock content %}

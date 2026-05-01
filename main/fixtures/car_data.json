@@ -1,0 +1,27 @@
+[
+  {"model": "main.carbrand", "pk": 1, "fields": {"brand_name": "Toyota"}},
+  {"model": "main.carbrand", "pk": 2, "fields": {"brand_name": "BMW"}},
+  {"model": "main.carbrand", "pk": 3, "fields": {"brand_name": "Volkswagen"}},
+  {"model": "main.carbrand", "pk": 4, "fields": {"brand_name": "Audi"}},
+  {"model": "main.carbrand", "pk": 5, "fields": {"brand_name": "Renault"}},
+  {"model": "main.carbrand", "pk": 6, "fields": {"brand_name": "Honda"}},
+
+  {"model": "main.carmodel", "pk": 1,  "fields": {"model_name": "Camry (V50 2011–2017)",     "brand": 1}},
+  {"model": "main.carmodel", "pk": 2,  "fields": {"model_name": "Corolla (E150 2007–2013)",  "brand": 1}},
+  {"model": "main.carmodel", "pk": 3,  "fields": {"model_name": "3 серии E90 (2005–2012)",   "brand": 2}},
+  {"model": "main.carmodel", "pk": 4,  "fields": {"model_name": "3 серии E46 (1998–2006)",   "brand": 2}},
+  {"model": "main.carmodel", "pk": 5,  "fields": {"model_name": "5 серии E60 (2003–2010)",   "brand": 2}},
+  {"model": "main.carmodel", "pk": 6,  "fields": {"model_name": "Golf IV (1997–2006)",        "brand": 3}},
+  {"model": "main.carmodel", "pk": 7,  "fields": {"model_name": "Passat B5 (1996–2005)",      "brand": 3}},
+  {"model": "main.carmodel", "pk": 8,  "fields": {"model_name": "Passat B6 (2005–2010)",      "brand": 3}},
+  {"model": "main.carmodel", "pk": 9,  "fields": {"model_name": "Polo (2010–2020)",            "brand": 3}},
+  {"model": "main.carmodel", "pk": 10, "fields": {"model_name": "A4 B6 (2001–2005)",           "brand": 4}},
+  {"model": "main.carmodel", "pk": 11, "fields": {"model_name": "A4 B7 (2005–2008)",           "brand": 4}},
+  {"model": "main.carmodel", "pk": 12, "fields": {"model_name": "A3 8L (1996–2003)",           "brand": 4}},
+  {"model": "main.carmodel", "pk": 13, "fields": {"model_name": "Logan (2004–2015)",            "brand": 5}},
+  {"model": "main.carmodel", "pk": 14, "fields": {"model_name": "Megane II (2002–2009)",        "brand": 5}},
+  {"model": "main.carmodel", "pk": 15, "fields": {"model_name": "Clio II (1998–2005)",          "brand": 5}},
+  {"model": "main.carmodel", "pk": 16, "fields": {"model_name": "Civic VII (2001–2005)",        "brand": 6}},
+  {"model": "main.carmodel", "pk": 17, "fields": {"model_name": "CR-V (2007–2012)",             "brand": 6}},
+  {"model": "main.carmodel", "pk": 18, "fields": {"model_name": "Accord VII (2003–2008)",       "brand": 6}}
+]

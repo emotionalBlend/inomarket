@@ -27,27 +27,18 @@ def register(request):
 
 @login_required
 def profile(request):
-    """
-    Страница профиля пользователя:
-    - редактирование данных (имя, фамилия, email)
-    - отображение корзины
-    - история заказов
-    """
     if request.method == 'POST':
-        # Передаем instance=request.user, чтобы обновлялся текущий объект в БД
         form = ProfileForm(request.POST, instance=request.user)
         if form.is_valid():
             form.save()
-            # Добавляем сообщение, которое всплывет в alert
             messages.success(request, 'Данные профиля успешно обновлены!')
             return redirect('accounts:profile')
         else:
             messages.error(request, 'Произошла ошибка при обновлении профиля.')
     else:
-        # Предзаполняем форму данными из базы
         form = ProfileForm(instance=request.user)
 
-    # Оптимизируем запрос к заказам (используем prefetch_related для уменьшения нагрузки на БД)
+    # prefetch_related чтобы не делать лишние запросы в шаблоне
     orders = (
         Order.objects
         .filter(user=request.user)

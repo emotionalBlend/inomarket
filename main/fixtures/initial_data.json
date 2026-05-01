@@ -1,0 +1,188 @@
+[
+  {"model": "main.category", "pk": 1, "fields": {"category_name": "Двигатель"}},
+  {"model": "main.category", "pk": 2, "fields": {"category_name": "Тормозная система"}},
+  {"model": "main.category", "pk": 3, "fields": {"category_name": "Подвеска"}},
+  {"model": "main.category", "pk": 4, "fields": {"category_name": "Электрика"}},
+  {"model": "main.category", "pk": 5, "fields": {"category_name": "Кузов"}},
+
+  {
+    "model": "main.product", "pk": 1,
+    "fields": {
+      "product_name": "Масляный фильтр MANN W712/75",
+      "slug": "maslyanyy-filtr-mann-w71275",
+      "price": "350.00", "stock_quantity": 25, "category": 1,
+      "description": "Масляный фильтр для двигателей BMW, Mercedes, VW. Подходит для замены масла каждые 10 000 км.", "image": "",
+      "compatible_cars": [3, 4, 5, 6, 7, 8, 9]
+    }
+  },
+  {
+    "model": "main.product", "pk": 2,
+    "fields": {
+      "product_name": "Воздушный фильтр BOSCH S0066",
+      "slug": "vozdushnyy-filtr-bosch-s0066",
+      "price": "520.00", "stock_quantity": 18, "category": 1,
+      "description": "Высокоэффективный воздушный фильтр. Совместим с большинством европейских автомобилей.", "image": "",
+      "compatible_cars": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    }
+  },
+  {
+    "model": "main.product", "pk": 3,
+    "fields": {
+      "product_name": "Ремень ГРМ GATES T43173",
+      "slug": "remen-grm-gates-t43173",
+      "price": "1850.00", "stock_quantity": 10, "category": 1,
+      "description": "Ремень газораспределительного механизма. Ресурс — 90 000 км. Для Audi, VW, Skoda.", "image": "",
+      "compatible_cars": [6, 7, 8, 10, 11, 12]
+    }
+  },
+  {
+    "model": "main.product", "pk": 4,
+    "fields": {
+      "product_name": "Свечи зажигания NGK BKR6EK (к-т 4 шт.)",
+      "slug": "svechi-zazhiganiya-ngk-bkr6ek",
+      "price": "1200.00", "stock_quantity": 30, "category": 1,
+      "description": "Комплект иридиевых свечей зажигания. Увеличенный ресурс до 100 000 км.", "image": "",
+      "compatible_cars": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+    }
+  },
+  {
+    "model": "main.product", "pk": 5,
+    "fields": {
+      "product_name": "Помпа охлаждающей жидкости DOLZ A148",
+      "slug": "pompa-dolz-a148",
+      "price": "2400.00", "stock_quantity": 0, "category": 1,
+      "description": "Водяной насос (помпа) для систем охлаждения двигателя. Toyota, Honda.", "image": "",
+      "compatible_cars": [1, 2, 16, 17, 18]
+    }
+  },
+  {
+    "model": "main.product", "pk": 6,
+    "fields": {
+      "product_name": "Тормозные колодки BREMBO P06003 (перед.)",
+      "slug": "kolodki-brembo-p06003-perednie",
+      "price": "2100.00", "stock_quantity": 14, "category": 2,
+      "description": "Передние тормозные колодки Premium класса. BMW 3 серии E46/E90.", "image": "",
+      "compatible_cars": [3, 4]
+    }
+  },
+  {
+    "model": "main.product", "pk": 7,
+    "fields": {
+      "product_name": "Тормозные колодки BREMBO P06002 (зад.)",
+      "slug": "kolodki-brembo-p06002-zadnie",
+      "price": "1750.00", "stock_quantity": 12, "category": 2,
+      "description": "Задние тормозные колодки. Улучшенный состав фрикционного материала.", "image": "",
+      "compatible_cars": [3, 4, 5]
+    }
+  },
+  {
+    "model": "main.product", "pk": 8,
+    "fields": {
+      "product_name": "Тормозной диск TRW DF4755 (перед.)",
+      "slug": "tormoznoy-disk-trw-df4755",
+      "price": "3200.00", "stock_quantity": 8, "category": 2,
+      "description": "Вентилируемый тормозной диск. Диаметр 312 мм. Совместим с Audi A4, VW Passat.", "image": "",
+      "compatible_cars": [7, 8, 10, 11]
+    }
+  },
+  {
+    "model": "main.product", "pk": 9,
+    "fields": {
+      "product_name": "Тормозной шланг передний GOODRIDGE",
+      "slug": "tormoznoy-shlang-goodridge",
+      "price": "890.00", "stock_quantity": 0, "category": 2,
+      "description": "Армированный тормозной шланг. Повышенная устойчивость к давлению.", "image": "",
+      "compatible_cars": [3, 4, 10, 11]
+    }
+  },
+  {
+    "model": "main.product", "pk": 10,
+    "fields": {
+      "product_name": "Амортизатор передний MONROE E1213",
+      "slug": "amortizator-peredny-monroe-e1213",
+      "price": "4500.00", "stock_quantity": 6, "category": 3,
+      "description": "Газомасляный амортизатор передней подвески. Toyota Camry V50.", "image": "",
+      "compatible_cars": [1]
+    }
+  },
+  {
+    "model": "main.product", "pk": 11,
+    "fields": {
+      "product_name": "Амортизатор задний MONROE E1214",
+      "slug": "amortizator-zadny-monroe-e1214",
+      "price": "3900.00", "stock_quantity": 6, "category": 3,
+      "description": "Задний амортизатор. Улучшенная характеристика демпфирования.", "image": "",
+      "compatible_cars": [1, 2]
+    }
+  },
+  {
+    "model": "main.product", "pk": 12,
+    "fields": {
+      "product_name": "Шаровая опора MEYLE 116 010 0027",
+      "slug": "sharovaya-opora-meyle-116-010-0027",
+      "price": "1650.00", "stock_quantity": 20, "category": 3,
+      "description": "Шаровая опора нижнего рычага передней подвески. VW Golf IV, Audi A3.", "image": "",
+      "compatible_cars": [6, 12]
+    }
+  },
+  {
+    "model": "main.product", "pk": 13,
+    "fields": {
+      "product_name": "Сайлентблок переднего рычага FEBI 39428",
+      "slug": "saylentblok-febi-39428",
+      "price": "780.00", "stock_quantity": 35, "category": 3,
+      "description": "Втулка (сайлентблок) переднего нижнего рычага подвески.", "image": "",
+      "compatible_cars": [6, 7, 8]
+    }
+  },
+  {
+    "model": "main.product", "pk": 14,
+    "fields": {
+      "product_name": "Аккумулятор VARTA Silver 60Ah 600A",
+      "slug": "akkumulyator-varta-silver-60ah",
+      "price": "8900.00", "stock_quantity": 5, "category": 4,
+      "description": "Стартерный аккумулятор. Ёмкость 60 А·ч, пусковой ток 600 А. Европейский тип.", "image": "",
+      "compatible_cars": [3, 4, 5, 7, 8, 10, 11, 13, 14]
+    }
+  },
+  {
+    "model": "main.product", "pk": 15,
+    "fields": {
+      "product_name": "Генератор BOSCH 0986041340",
+      "slug": "generator-bosch-0986041340",
+      "price": "12500.00", "stock_quantity": 3, "category": 4,
+      "description": "Реставрированный генератор. 90 А. Volkswagen Passat B5, Audi A4.", "image": "",
+      "compatible_cars": [7, 10, 11]
+    }
+  },
+  {
+    "model": "main.product", "pk": 16,
+    "fields": {
+      "product_name": "Стартер VALEO 458225",
+      "slug": "starter-valeo-458225",
+      "price": "9800.00", "stock_quantity": 0, "category": 4,
+      "description": "Реставрированный стартер. 1.4 кВт. Renault Logan, Megane II, Clio II.", "image": "",
+      "compatible_cars": [13, 14, 15]
+    }
+  },
+  {
+    "model": "main.product", "pk": 17,
+    "fields": {
+      "product_name": "Капот стальной Toyota Camry V50 2012-2017",
+      "slug": "kapot-toyota-camry-v50",
+      "price": "18500.00", "stock_quantity": 2, "category": 5,
+      "description": "Капот в сборе. Под окраску. Оцинкованная сталь.", "image": "",
+      "compatible_cars": [1]
+    }
+  },
+  {
+    "model": "main.product", "pk": 18,
+    "fields": {
+      "product_name": "Крыло переднее правое Toyota Camry V50",
+      "slug": "krylo-peredneye-pravoe-camry-v50",
+      "price": "7200.00", "stock_quantity": 4, "category": 5,
+      "description": "Переднее правое крыло. Под окраску. Крепление стандартное.", "image": "",
+      "compatible_cars": [1]
+    }
+  }
+]

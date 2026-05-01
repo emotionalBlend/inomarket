@@ -8,19 +8,18 @@
   <div class="carousel-inner mt-4">
     <div class="carousel-item active">
       <img
-        src="https://tomsk.avtomoe.com/alpha/hs/amoemarket/imgnews/1f5712b2-164d-11ee-8e0e-00155d01420b.png"
+        src="{% static 'deps/img/carousel1.png' %}"
         class="d-block w-100"
-        alt="Работаем ежедневно"
+        alt="Автолайн — автозапчасти"
       />
     </div>
     <div class="carousel-item">
       <img
-        src="https://tomsk.avtomoe.com/alpha/hs/amoemarket/imgnews/f94227e4-164c-11ee-8e0e-00155d01420b.png"
+        src="{% static 'deps/img/carousel2.png' %}"
         class="d-block w-100"
-        alt="Работаем ежедневно"
+        alt="Автолайн — автозапчасти"
       />
     </div>
-
   </div>
   <button
     class="carousel-control-prev"
@@ -42,11 +41,11 @@
   </button>
 </div>
 {% endblock carousel %}
-    
+
 {% block content %}
 <div class="container">
   <nav
-    class="navbar navbar-expand-lg navbar-light bg-body-tertiary mt-1 mb-3 fade-in"
+    class="navbar navbar-expand-lg navbar-light bg-body-tertiary mt-1 mb-3"
   >
     <!-- Container wrapper -->
     <div class="container-fluid">
@@ -63,27 +62,153 @@
         <i class="fas fa-bars"></i>
       </button>
 
-      
       <!-- Right elements -->
       <div class="d-flex align-items-center">
         <form class="form-inline" id="search-form" method="get">
+          {% if selected_category %}<input type="hidden" name="category" value="{{ selected_category }}">{% endif %}
+          {% if selected_brand %}<input type="hidden" name="brand" value="{{ selected_brand }}">{% endif %}
+          {% if selected_car_model %}<input type="hidden" name="car_model" value="{{ selected_car_model }}">{% endif %}
+          {% if sort %}<input type="hidden" name="sort" value="{{ sort }}">{% endif %}
+          {% if price_min %}<input type="hidden" name="price_min" value="{{ price_min }}">{% endif %}
+          {% if price_max %}<input type="hidden" name="price_max" value="{{ price_max }}">{% endif %}
           <div class="input-group md-form my-0 mx-3">
-            {% comment %} <input type="text" id="search-input" class="form-control mr-sm-2" placeholder="Поиск" aria-label="Search"/> {% endcomment %}
             {{ form.query }}
             <button type="submit" class="btn btn-primary" data-mdb-ripple-init>
               <i class="fas fa-magnifying-glass"></i>
-                </button>
+            </button>
           </div>
         </form>
       </div>
       <!-- Right elements -->
-      <!-- Collapsible wrapper -->
     </div>
     <!-- Container wrapper -->
   </nav>
 
+  <!-- Подбор по автомобилю -->
+  <div class="card bg-body-tertiary mb-3" id="car-filter-card">
+    <div class="card-body py-3">
+      <h6 class="mb-3 text-muted small text-uppercase fw-bold">
+        <i class="fas fa-car me-2"></i>Подбор по автомобилю
+      </h6>
+      <form method="get" id="car-filter-form" class="row g-2 align-items-end">
+        {% if request.GET.query %}<input type="hidden" name="query" value="{{ request.GET.query }}">{% endif %}
+        {% if selected_category %}<input type="hidden" name="category" value="{{ selected_category }}">{% endif %}
+        {% if sort %}<input type="hidden" name="sort" value="{{ sort }}">{% endif %}
+        {% if price_min %}<input type="hidden" name="price_min" value="{{ price_min }}">{% endif %}
+        {% if price_max %}<input type="hidden" name="price_max" value="{{ price_max }}">{% endif %}
+
+        <div class="col-md-4 col-sm-6">
+          <label class="form-label small text-muted mb-1" for="brand-select">Марка</label>
+          <select name="brand" id="brand-select" class="form-select form-select-sm">
+            <option value="">— Выберите марку —</option>
+            {% for brand in car_brands %}
+              <option value="{{ brand.brand_id }}"
+                {% if selected_brand == brand.brand_id|stringformat:'s' %}selected{% endif %}>
+                {{ brand.brand_name }}
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="col-md-4 col-sm-6">
+          <label class="form-label small text-muted mb-1" for="model-select">Модель</label>
+          <select name="car_model" id="model-select" class="form-select form-select-sm" disabled>
+            <option value="">— Выберите модель —</option>
+          </select>
+        </div>
+
+        <div class="col-md-4 col-sm-12 d-flex gap-2">
+          <button type="submit" class="btn btn-primary btn-sm flex-grow-1" data-mdb-ripple-init>
+            <i class="fas fa-search me-1"></i>Найти запчасти
+          </button>
+          {% if selected_brand or selected_car_model %}
+            <a href="{% url 'main:index' %}{% if request.GET.query %}?query={{ request.GET.query }}{% endif %}{% if selected_category %}{% if request.GET.query %}&{% else %}?{% endif %}category={{ selected_category }}{% endif %}"
+               class="btn btn-outline-secondary btn-sm"
+               data-mdb-ripple-init
+               title="Сбросить фильтр по автомобилю">
+              <i class="fas fa-xmark"></i>
+            </a>
+          {% endif %}
+        </div>
+
+        {% if selected_brand or selected_car_model %}
+          <div class="col-12 mt-1">
+            <span class="badge bg-info text-dark small">
+              <i class="fas fa-filter me-1"></i>
+              {% for brand in car_brands %}{% if brand.brand_id|stringformat:'s' == selected_brand %}{{ brand.brand_name }}{% for m in brand.car_models.all %}{% if m.model_id|stringformat:'s' == selected_car_model %} — {{ m.model_name }}{% endif %}{% endfor %}{% endif %}{% endfor %}
+            </span>
+          </div>
+        {% endif %}
+      </form>
+    </div>
+  </div>
+
+  <!-- Фильтр по категориям -->
+  <div class="d-flex flex-wrap gap-2 mb-3 px-1" id="catalog-filters">
+    <a href="{% url 'main:index' %}?{% if request.GET.query %}query={{ request.GET.query }}&{% endif %}{% if selected_brand %}brand={{ selected_brand }}&{% endif %}{% if selected_car_model %}car_model={{ selected_car_model }}&{% endif %}{% if sort %}sort={{ sort }}&{% endif %}{% if price_min %}price_min={{ price_min }}&{% endif %}{% if price_max %}price_max={{ price_max }}{% endif %}"
+       class="btn btn-sm {% if not selected_category %}btn-primary{% else %}btn-outline-primary{% endif %}"
+       data-catalog-filter data-mdb-ripple-init>
+      Все категории
+    </a>
+    {% for cat in categories %}
+    <a href="?category={{ cat.category_id }}&{% if request.GET.query %}query={{ request.GET.query }}&{% endif %}{% if selected_brand %}brand={{ selected_brand }}&{% endif %}{% if selected_car_model %}car_model={{ selected_car_model }}&{% endif %}{% if sort %}sort={{ sort }}&{% endif %}{% if price_min %}price_min={{ price_min }}&{% endif %}{% if price_max %}price_max={{ price_max }}{% endif %}"
+       class="btn btn-sm {% if selected_category == cat.category_id|stringformat:'s' %}btn-primary{% else %}btn-outline-primary{% endif %}"
+       data-catalog-filter data-mdb-ripple-init>
+      {{ cat.category_name }}
+    </a>
+    {% endfor %}
+  </div>
+
+  <!-- Сортировка и фильтр по цене -->
+  <div class="card bg-body-tertiary mb-3">
+    <div class="card-body py-2">
+      <form method="get" id="sort-price-form" class="row g-2 align-items-center">
+        {% if request.GET.query %}<input type="hidden" name="query" value="{{ request.GET.query }}">{% endif %}
+        {% if selected_category %}<input type="hidden" name="category" value="{{ selected_category }}">{% endif %}
+        {% if selected_brand %}<input type="hidden" name="brand" value="{{ selected_brand }}">{% endif %}
+        {% if selected_car_model %}<input type="hidden" name="car_model" value="{{ selected_car_model }}">{% endif %}
+
+        <div class="col-auto">
+          <label class="form-label small text-muted mb-0">Сортировка:</label>
+        </div>
+        <div class="col-auto">
+          <select name="sort" class="form-select form-select-sm" onchange="this.form.submit()">
+            <option value="" {% if not sort %}selected{% endif %}>По умолчанию</option>
+            <option value="price_asc"  {% if sort == 'price_asc'  %}selected{% endif %}>Цена ↑</option>
+            <option value="price_desc" {% if sort == 'price_desc' %}selected{% endif %}>Цена ↓</option>
+            <option value="name_asc"   {% if sort == 'name_asc'   %}selected{% endif %}>По названию</option>
+            <option value="stock_desc" {% if sort == 'stock_desc' %}selected{% endif %}>По наличию ↓</option>
+          </select>
+        </div>
+
+        <div class="col-auto ms-md-2">
+          <label class="form-label small text-muted mb-0">Цена, ₽:</label>
+        </div>
+        <div class="col-auto">
+          <input type="number" name="price_min" class="form-control form-control-sm" style="width:90px"
+                 placeholder="от" value="{{ price_min }}" min="0">
+        </div>
+        <div class="col-auto">
+          <input type="number" name="price_max" class="form-control form-control-sm" style="width:90px"
+                 placeholder="до" value="{{ price_max }}" min="0">
+        </div>
+        <div class="col-auto">
+          <button type="submit" class="btn btn-sm btn-outline-primary" data-mdb-ripple-init>Применить</button>
+        </div>
+        {% if price_min or price_max %}
+        <div class="col-auto">
+          <a href="?{% if request.GET.query %}query={{ request.GET.query }}&{% endif %}{% if selected_category %}category={{ selected_category }}&{% endif %}{% if selected_brand %}brand={{ selected_brand }}&{% endif %}{% if selected_car_model %}car_model={{ selected_car_model }}&{% endif %}{% if sort %}sort={{ sort }}{% endif %}"
+             class="btn btn-sm btn-outline-secondary" data-mdb-ripple-init title="Сбросить фильтр цены">
+            <i class="fas fa-xmark"></i>
+          </a>
+        </div>
+        {% endif %}
+      </form>
+    </div>
+  </div>
+
   <section class="text-center mb-4">
-    
+
     <div class="card bg-body-tertiary">
       <div class="card-body">
           {% if products %}
@@ -98,18 +223,18 @@
               </thead>
               <tbody class="table-group-divider table-divider-color">
                   {% for product in products %}
-                  <tr class="fade-in">
-                      <th scope="row"><a href="#">{{ product.product_name }}</a></th>
+                  <tr>
+                      <th scope="row"><a href="{% url 'catalog:product_detail' product.product_id %}">{{ product.product_name }}</a></th>
                       <td>{{ product.stock_quantity }}</td>
                       <td>{{ product.price }}₽</td>
                       <td>
                           <form action="{% url 'cart:cart_add' product.product_id %}" method="post" class="d-flex">
                               {% csrf_token %}
-                              <input type="number" 
-                                     name="quantity" 
-                                     class="form-control w-50 me-2" 
-                                     value="1" 
-                                     min="1" 
+                              <input type="number"
+                                     name="quantity"
+                                     class="form-control w-50 me-2"
+                                     value="1"
+                                     min="1"
                                      max="{{ product.stock_quantity }}"
                                      step="1">
                               <button type="submit" class="btn btn-primary" data-mdb-ripple-init>
@@ -121,19 +246,92 @@
                   {% endfor %}
               </tbody>
           </table>
+          {% if page_obj.has_other_pages %}
+          <nav class="mt-3">
+            <ul class="pagination justify-content-center">
+              {% if page_obj.has_previous %}
+                <li class="page-item">
+                  <a class="page-link" href="?{% if request.GET.query %}query={{ request.GET.query }}&{% endif %}{% if selected_category %}category={{ selected_category }}&{% endif %}{% if selected_brand %}brand={{ selected_brand }}&{% endif %}{% if selected_car_model %}car_model={{ selected_car_model }}&{% endif %}{% if sort %}sort={{ sort }}&{% endif %}{% if price_min %}price_min={{ price_min }}&{% endif %}{% if price_max %}price_max={{ price_max }}&{% endif %}page={{ page_obj.previous_page_number }}">‹</a>
+                </li>
+              {% endif %}
+              {% for num in page_obj.paginator.page_range %}
+                <li class="page-item {% if page_obj.number == num %}active{% endif %}">
+                  <a class="page-link" href="?{% if request.GET.query %}query={{ request.GET.query }}&{% endif %}{% if selected_category %}category={{ selected_category }}&{% endif %}{% if selected_brand %}brand={{ selected_brand }}&{% endif %}{% if selected_car_model %}car_model={{ selected_car_model }}&{% endif %}{% if sort %}sort={{ sort }}&{% endif %}{% if price_min %}price_min={{ price_min }}&{% endif %}{% if price_max %}price_max={{ price_max }}&{% endif %}page={{ num }}">{{ num }}</a>
+                </li>
+              {% endfor %}
+              {% if page_obj.has_next %}
+                <li class="page-item">
+                  <a class="page-link" href="?{% if request.GET.query %}query={{ request.GET.query }}&{% endif %}{% if selected_category %}category={{ selected_category }}&{% endif %}{% if selected_brand %}brand={{ selected_brand }}&{% endif %}{% if selected_car_model %}car_model={{ selected_car_model }}&{% endif %}{% if sort %}sort={{ sort }}&{% endif %}{% if price_min %}price_min={{ price_min }}&{% endif %}{% if price_max %}price_max={{ price_max }}&{% endif %}page={{ page_obj.next_page_number }}">›</a>
+                </li>
+              {% endif %}
+            </ul>
+          </nav>
+          {% endif %}
           {% else %}
           <p class="text-center py-4">Нет найденных товаров.</p>
           {% endif %}
       </div>
   </div>
-    
 
-    
+
+
   </section>
 </div>
 {% endblock content %}
 
+{% block scripts %}
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    // Восстановить позицию после смены категории
+    var savedY = sessionStorage.getItem('catalogScrollY');
+    if (savedY !== null) {
+      window.scrollTo({ top: parseInt(savedY), behavior: 'instant' });
+      sessionStorage.removeItem('catalogScrollY');
+    }
 
-      
+    // Сохранить позицию перед переходом по кнопке категории
+    document.querySelectorAll('[data-catalog-filter]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        sessionStorage.setItem('catalogScrollY', window.scrollY);
+      });
+    });
 
+    // Сохранить позицию при отправке формы подбора по автомобилю
+    document.getElementById('car-filter-form').addEventListener('submit', function () {
+      sessionStorage.setItem('catalogScrollY', window.scrollY);
+    });
 
+    // Сохранить позицию при отправке формы сортировки/цены
+    document.getElementById('sort-price-form').addEventListener('submit', function () {
+      sessionStorage.setItem('catalogScrollY', window.scrollY);
+    });
+
+    // Каскадный выпадающий список моделей авто
+    (function () {
+      var CAR_MODELS = {{ models_json|safe }};
+      var brandSel = document.getElementById('brand-select');
+      var modelSel = document.getElementById('model-select');
+      var preselectedModel = "{{ selected_car_model|default:'' }}";
+
+      function updateModels() {
+        var brandId = brandSel.value;
+        while (modelSel.options.length > 1) {
+          modelSel.remove(1);
+        }
+        if (brandId && CAR_MODELS[brandId]) {
+          CAR_MODELS[brandId].forEach(function (m) {
+            var opt = new Option(m.name, m.id, false, String(m.id) === preselectedModel);
+            modelSel.add(opt);
+          });
+          modelSel.disabled = false;
+        } else {
+          modelSel.disabled = true;
+        }
+      }
+
+      brandSel.addEventListener('change', updateModels);
+      updateModels();
+    })();
+  });
+</script>
+{% endblock scripts %}

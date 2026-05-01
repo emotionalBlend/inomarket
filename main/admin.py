@@ -1,15 +1,7 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
-from .models import User, Cart, CartItem, Product, Order, OrderItem, Role, UserRole, Category, Backorder
+from .models import User, Product, Order, OrderItem, Role, UserRole, Category, Backorder, CarBrand, CarModel
 
-
-# from .models import Product
-
-# @admin.register(Product)
-# class ProductsAdmin(admin.ModelAdmin):
-#     list_display = ('name', 'slug', 'quantity', 'price')  # Поля, которые будут отображаться в списке
-#     search_fields = ('name',)  # Поля, по которым будет доступен поиск
-#     prepopulated_fields = {'slug': ('name',)}
 
 class UserAdmin(BaseUserAdmin):
     list_display = ('username', 'email', 'first_name', 'last_name', 'is_staff')
@@ -18,7 +10,7 @@ class UserAdmin(BaseUserAdmin):
         (None, {'fields': ('username', 'password')}),
         (('Personal info'), {'fields': ('first_name', 'last_name', 'email', 'phone')}),
         (('Permissions'), {'fields': ('is_active', 'is_staff', 'is_superuser', 'groups', 'user_permissions')}),
-        # (('Important dates'), {'fields': ('last_login', 'date_joined')}),
+        # даты входа/регистрации скрыты — не нужны в обычной работе
     )
     add_fieldsets = (
         (None, {
@@ -32,21 +24,23 @@ class UserAdmin(BaseUserAdmin):
 
 admin.site.register(User, UserAdmin)
 
-@admin.register(Cart)
-class CartAdmin(admin.ModelAdmin):
-    list_display = ('cart_id', 'user')
-    search_fields = ('user__username',)
+@admin.register(CarBrand)
+class CarBrandAdmin(admin.ModelAdmin):
+    list_display = ('brand_id', 'brand_name')
+    search_fields = ('brand_name',)
 
-@admin.register(CartItem)
-class CartItemAdmin(admin.ModelAdmin):
-    list_display = ('cart_item_id', 'product', 'cart', 'quantity')
-    search_fields = ('product__product_name',)
+@admin.register(CarModel)
+class CarModelAdmin(admin.ModelAdmin):
+    list_display = ('model_id', 'model_name', 'brand')
+    list_filter = ('brand',)
+    search_fields = ('model_name', 'brand__brand_name')
 
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
     list_display = ('product_id', 'product_name', 'price', 'stock_quantity')
     search_fields = ('product_name',)
     prepopulated_fields = {'slug': ('product_name',)}
+    filter_horizontal = ('compatible_cars',)
 
 class OrderItemInline(admin.TabularInline):
     model = OrderItem
@@ -56,6 +50,8 @@ class OrderItemInline(admin.TabularInline):
     fields = ['product', 'price', 'quantity', 'get_cost']
     
     def get_cost(self, obj):
+        if obj.price is None:
+            return '—'
         return obj.get_cost()
     get_cost.short_description = 'Стоимость'
 

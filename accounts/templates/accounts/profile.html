@@ -117,8 +117,18 @@
                       data-mdb-target="#order{{ order.order_id }}">
                 Заказ №{{ order.order_id }} —
                 {{ order.created_at|date:"d.m.Y H:i" }}
-                | Статус:
-                <strong class="mx-2">{{ order.get_status_display }}</strong>
+                &nbsp;
+                {% if order.status == 'pending' %}
+                  <span class="badge bg-warning text-dark ms-1">{{ order.get_status_display }}</span>
+                {% elif order.status == 'processing' %}
+                  <span class="badge bg-info text-dark ms-1">{{ order.get_status_display }}</span>
+                {% elif order.status == 'shipped' %}
+                  <span class="badge bg-primary ms-1">{{ order.get_status_display }}</span>
+                {% elif order.status == 'delivered' %}
+                  <span class="badge bg-success ms-1">{{ order.get_status_display }}</span>
+                {% elif order.status == 'cancelled' %}
+                  <span class="badge bg-danger ms-1">{{ order.get_status_display }}</span>
+                {% endif %}
               </button>
             </h2>
 
