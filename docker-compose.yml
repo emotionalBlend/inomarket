@@ -1,6 +1,23 @@
 version: "3.9"
 
 services:
+  db:
+    image: postgres:16
+    container_name: postgres_db
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
   web:
     build: .
     container_name: django_app
@@ -8,11 +25,13 @@ services:
       - .:/app
       - static_volume:/app/staticfiles
       - media_volume:/app/media
-      - sqlite_data:/app/db
     env_file:
       - .env
     expose:
       - "8000"
+    depends_on:
+      db:
+        condition: service_healthy
     command: gunicorn app.wsgi:application --bind 0.0.0.0:8000 --reload
 
   nginx:
@@ -28,6 +47,6 @@ services:
       - web
 
 volumes:
+  postgres_data:
   static_volume:
   media_volume:
-  sqlite_data:

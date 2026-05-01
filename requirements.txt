@@ -21,3 +21,4 @@ traitlets==5.14.3
 tzdata==2024.2
 wcwidth==0.2.13
 Pillow==10.1.0
+psycopg2-binary==2.9.10
