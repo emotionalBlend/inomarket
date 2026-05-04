@@ -10,14 +10,14 @@
       <img
         src="{% static 'deps/img/carousel1.png' %}"
         class="d-block w-100"
-        alt="Автолайн — автозапчасти"
+        alt="Иномаркет — автозапчасти"
       />
     </div>
     <div class="carousel-item">
       <img
         src="{% static 'deps/img/carousel2.png' %}"
         class="d-block w-100"
-        alt="Автолайн — автозапчасти"
+        alt="Иномаркет — автозапчасти"
       />
     </div>
   </div>
@@ -49,19 +49,6 @@
   >
     <!-- Container wrapper -->
     <div class="container-fluid">
-      <!-- Toggle button -->
-      <button
-        data-mdb-collapse-init
-        class="navbar-toggler"
-        type="button"
-        data-mdb-target="#nextNav"
-        aria-controls="nextNav"
-        aria-expanded="false"
-        aria-label="Toggle navigation"
-      >
-        <i class="fas fa-bars"></i>
-      </button>
-
       <!-- Right elements -->
       <div class="d-flex align-items-center">
         <form class="form-inline" id="search-form" method="get">
@@ -212,7 +199,7 @@
     <div class="card bg-body-tertiary">
       <div class="card-body">
           {% if products %}
-          <table class="table table-striped table-bordered align-middle" id="product-table">
+          <table class="table table-striped table-bordered align-middle table-stack" id="product-table">
               <thead>
                   <tr>
                       <th scope="col" style="width: 50%">Наименование</th>
@@ -224,10 +211,10 @@
               <tbody class="table-group-divider table-divider-color">
                   {% for product in products %}
                   <tr>
-                      <th scope="row"><a href="{% url 'catalog:product_detail' product.product_id %}">{{ product.product_name }}</a></th>
-                      <td>{{ product.stock_quantity }}</td>
-                      <td>{{ product.price }}₽</td>
-                      <td>
+                      <th scope="row" data-label="Наименование"><a href="{% url 'catalog:product_detail' product.product_id %}">{{ product.product_name }}</a></th>
+                      <td data-label="Наличие">{{ product.stock_quantity }}</td>
+                      <td data-label="Цена">{{ product.price }}₽</td>
+                      <td data-label="В корзину">
                           <form action="{% url 'cart:cart_add' product.product_id %}" method="post" class="d-flex">
                               {% csrf_token %}
                               <input type="number"

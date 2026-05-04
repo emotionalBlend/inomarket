@@ -11,7 +11,7 @@
             <h3 class="text-center mb-4 mt-4">Корзина</h3>
             <div class="container" id="cart-items-container">
               {% if cart %}
-                <table class="table table-striped table-bordered align-middle text-center">
+                <table class="table table-striped table-bordered align-middle text-center table-stack">
                   <thead>
                     <tr>
                       <th scope="col">Изображение</th>
@@ -25,17 +25,17 @@
                   <tbody class="table-group-divider">
                     {% for item in cart %}
                       {% with product=item.product %}
-                      <tr class="fade-in">
-                        <td>
+                      <tr>
+                        <td data-label="Изображение">
                           <img src="{{ product.image }}" class="img-fluid" style="max-height: 80px" alt="{{ product.product_name }}">
                         </td>
-                        <td>{{ product.product_name }}</td>
-                        <td>
+                        <td data-label="Наименование">{{ product.product_name }}</td>
+                        <td data-label="Количество">
                           <form action="{% url 'cart:cart_add' product.product_id %}" method="post" class="d-flex justify-content-center align-items-center">
                             {% csrf_token %}
-                            <input type="number" name="quantity" 
-                                    value="{{ item.quantity }}" 
-                                    min="1" max="10" 
+                            <input type="number" name="quantity"
+                                    value="{{ item.quantity }}"
+                                    min="1" max="10"
                                     class="form-control w-50 me-2">
                             <input type="hidden" name="update" value="true">
                             <button type="submit" class="btn btn-sm btn-outline-secondary" data-mdb-ripple-init>
@@ -43,9 +43,9 @@
                             </button>
                           </form>
                         </td>
-                        <td>{{ item.price }} ₽</td>
-                        <td>{{ item.total_price }} ₽</td>
-                        <td>
+                        <td data-label="Цена">{{ item.price }} ₽</td>
+                        <td data-label="Итого">{{ item.total_price }} ₽</td>
+                        <td data-label="Действия">
                           <form action="{% url 'cart:cart_remove' product.product_id %}" method="post">
                             {% csrf_token %}
                             <button type="submit" class="btn btn-danger btn-sm" data-mdb-ripple-init>

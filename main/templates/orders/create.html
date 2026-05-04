@@ -15,7 +15,7 @@
                                 <div class="bg-body-tertiary mx-2 rounded custom-shadow">
                                     <div class="container" id="cart-items-container">
                                         {% if cart %}
-                                        <table class="table table-striped table-bordered align-middle text-center">
+                                        <table class="table table-striped table-bordered align-middle text-center table-stack">
                                             <thead>
                                               <tr>
                                                 <th scope="col" style="width: 40%">Наименование</th>
@@ -26,14 +26,14 @@
                                             <tbody class="table-group-divider table-divider-color">
                                               {% for item in cart %}
                                               {% with product=item.product %}
-                                              <tr class="fade-in">
-                                                <th scope="row">{{ product.product_name }}</th>
-                                                <td class="amountTable">
+                                              <tr>
+                                                <th scope="row" data-label="Наименование">{{ product.product_name }}</th>
+                                                <td data-label="Количество" class="amountTable">
                                                     <form action="{% url 'cart:cart_add' product.product_id %}" method="post" class="d-flex justify-content-center">
                                                         {% csrf_token %}
-                                                        <input type="number" name="quantity" 
-                                                               value="{{ item.quantity }}" 
-                                                               min="1" 
+                                                        <input type="number" name="quantity"
+                                                               value="{{ item.quantity }}"
+                                                               min="1"
                                                                class="form-control w-25">
                                                         <input type="hidden" name="update" value="true">
                                                         <button type="submit" class="btn btn-sm btn-outline-secondary ms-2" data-mdb-ripple-init>
@@ -41,7 +41,7 @@
                                                         </button>
                                                     </form>
                                                 </td>
-                                                <td>{{ item.total_price }} ₽</td>
+                                                <td data-label="Цена">{{ item.total_price }} ₽</td>
                                               </tr>
                                               {% endwith %}
                                               {% endfor %}

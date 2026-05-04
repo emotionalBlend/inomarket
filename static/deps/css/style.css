@@ -1,13 +1,23 @@
+body {
+  padding-top: 56px;
+}
+
 .carousel {
-  height: 600px;
-  overflow: hidden; /* Обрезание контента, выходящего за пределы */
-  margin: auto;
+  margin-top: -10px;
+}
+
+main .container.mt-5 {
+  margin-top: 1rem !important;
+}
+
+main .container > .row > .mt-5,
+main .container > .mt-5 {
+  margin-top: 0.5rem !important;
 }
 
 .carousel img {
-  object-fit: cover; /* Заполнение изображения внутри блока */
-  height: 100%; /* Высота 100% блока */
-  width: 100%; /* Ширина 100% блока */
+  width: 100%;
+  height: auto;
 }
 
 .carousel-control {
@@ -40,6 +50,51 @@
 
 .amountTable {
 width: 20%;
+}
+
+/* Адаптивные таблицы: на мобильных строки превращаются в вертикальные блоки */
+@media (max-width: 767px) {
+  .table-stack thead {
+    display: none;
+  }
+  .table-stack tr {
+    display: block;
+    border: 1px solid rgba(255, 255, 255, .1);
+    border-radius: 6px;
+    margin-bottom: .75rem;
+  }
+  .table-stack td,
+  .table-stack th[scope="row"] {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: .5rem .75rem;
+    border-bottom: 1px solid rgba(255, 255, 255, .06);
+    text-align: right;
+  }
+  .table-stack td::before,
+  .table-stack th[scope="row"]::before {
+    content: attr(data-label);
+    font-weight: 600;
+    text-align: left;
+    flex-shrink: 0;
+    margin-right: .75rem;
+    color: var(--mdb-secondary-color, #aaa);
+  }
+  .table-stack td:last-child {
+    border-bottom: none;
+  }
+  .table-stack .amountTable {
+    width: auto;
+  }
+  .table-stack td > form {
+    flex: 1;
+    min-width: 0;
+    justify-content: flex-end !important;
+  }
+  .table-stack td > form .form-control {
+    width: 70px !important;
+  }
 }
 
 /* Отмена стандартного цвета автозаполнения Chrome */
