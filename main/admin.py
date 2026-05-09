@@ -110,5 +110,5 @@ class CategoryAdmin(admin.ModelAdmin):
 
 @admin.register(Backorder)
 class BackorderAdmin(admin.ModelAdmin):
-    list_display = ('backorder_id', 'product', 'quantity', 'status', 'request_date')
-    search_fields = ('product__product_name',)
+    list_display = ('backorder_id', 'product', 'first_name', 'last_name', 'email', 'phone', 'quantity', 'status', 'request_date')
+    search_fields = ('product__product_name', 'email', 'last_name')

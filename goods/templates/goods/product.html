@@ -69,11 +69,34 @@
           <div class="card bg-body-tertiary border-warning mb-3">
             <div class="card-body">
               <h6 class="card-title"><i class="fas fa-bell me-2"></i>Оформить заявку на поступление</h6>
-              <form method="post" class="d-flex align-items-end gap-3">
+              <form method="post">
                 {% csrf_token %}
-                <div>
-                  <label class="form-label small mb-1">{{ backorder_form.quantity.label }}</label>
-                  {{ backorder_form.quantity }}
+                <div class="row g-2 mb-2">
+                  <div class="col-sm-6">
+                    <label class="form-label small mb-1">{{ backorder_form.first_name.label }}</label>
+                    {{ backorder_form.first_name }}
+                    {% if backorder_form.first_name.errors %}<div class="text-danger small">{{ backorder_form.first_name.errors }}</div>{% endif %}
+                  </div>
+                  <div class="col-sm-6">
+                    <label class="form-label small mb-1">{{ backorder_form.last_name.label }}</label>
+                    {{ backorder_form.last_name }}
+                    {% if backorder_form.last_name.errors %}<div class="text-danger small">{{ backorder_form.last_name.errors }}</div>{% endif %}
+                  </div>
+                  <div class="col-sm-6">
+                    <label class="form-label small mb-1">{{ backorder_form.email.label }}</label>
+                    {{ backorder_form.email }}
+                    {% if backorder_form.email.errors %}<div class="text-danger small">{{ backorder_form.email.errors }}</div>{% endif %}
+                  </div>
+                  <div class="col-sm-6">
+                    <label class="form-label small mb-1">{{ backorder_form.phone.label }}</label>
+                    {{ backorder_form.phone }}
+                    {% if backorder_form.phone.errors %}<div class="text-danger small">{{ backorder_form.phone.errors }}</div>{% endif %}
+                  </div>
+                  <div class="col-sm-4">
+                    <label class="form-label small mb-1">{{ backorder_form.quantity.label }}</label>
+                    {{ backorder_form.quantity }}
+                    {% if backorder_form.quantity.errors %}<div class="text-danger small">{{ backorder_form.quantity.errors }}</div>{% endif %}
+                  </div>
                 </div>
                 <button type="submit" class="btn btn-warning" data-mdb-ripple-init>
                   Отправить заявку

@@ -18,6 +18,8 @@ def product_detail(request, product_id):
         if backorder_form.is_valid():
             backorder = backorder_form.save(commit=False)
             backorder.product = product
+            if request.user.is_authenticated:
+                backorder.user = request.user
             backorder.save()
             messages.success(
                 request,
@@ -25,7 +27,15 @@ def product_detail(request, product_id):
             )
             return redirect('catalog:product_detail', product_id=product_id)
     else:
-        backorder_form = BackorderForm()
+        initial = {}
+        if request.user.is_authenticated:
+            initial = {
+                'first_name': request.user.first_name,
+                'last_name': request.user.last_name,
+                'email': request.user.email,
+                'phone': request.user.phone,
+            }
+        backorder_form = BackorderForm(initial=initial)
 
     return render(request, 'goods/product.html', {
         'product': product,

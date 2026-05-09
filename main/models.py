@@ -248,13 +248,24 @@ class Backorder(models.Model):
     ]
 
     backorder_id = models.AutoField(primary_key=True)
-    product = models.ForeignKey(Product, on_delete=models.CASCADE)
-    quantity = models.PositiveIntegerField()
-    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='pending')
-    request_date = models.DateTimeField(auto_now_add=True)
+    product = models.ForeignKey(Product, on_delete=models.CASCADE, verbose_name='Товар')
+    user = models.ForeignKey(
+        'User', on_delete=models.SET_NULL,
+        null=True, blank=True, related_name='backorders',
+        verbose_name='Пользователь'
+    )
+    first_name = models.CharField(max_length=50, verbose_name='Имя')
+    last_name = models.CharField(max_length=50, verbose_name='Фамилия')
+    email = models.EmailField(verbose_name='Email')
+    phone = models.CharField(max_length=20, verbose_name='Телефон')
+    quantity = models.PositiveIntegerField(verbose_name='Количество')
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='pending', verbose_name='Статус')
+    request_date = models.DateTimeField(auto_now_add=True, verbose_name='Дата заявки')
 
     class Meta:
         db_table = 'backorder'
+        verbose_name = 'Заявка на товар'
+        verbose_name_plural = 'Заявки на товар'
 
     def __str__(self):
-        return f'Backorder {self.backorder_id} for {self.product.product_name}'
+        return f'Заявка №{self.backorder_id}: {self.product.product_name} ({self.email})'

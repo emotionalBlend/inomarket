@@ -65,7 +65,13 @@ class ProductDetailTest(TestCase):
     def test_backorder_post_creates_record(self):
         self.client.post(
             reverse('catalog:product_detail', args=[self.out_of_stock.product_id]),
-            {'quantity': 2},
+            {
+                'quantity': 2,
+                'first_name': 'Иван',
+                'last_name': 'Иванов',
+                'email': 'ivan@example.com',
+                'phone': '+79991234567',
+            },
         )
         self.assertEqual(
             Backorder.objects.filter(product=self.out_of_stock).count(), 1
@@ -74,7 +80,13 @@ class ProductDetailTest(TestCase):
     def test_backorder_post_redirects(self):
         response = self.client.post(
             reverse('catalog:product_detail', args=[self.out_of_stock.product_id]),
-            {'quantity': 2},
+            {
+                'quantity': 2,
+                'first_name': 'Иван',
+                'last_name': 'Иванов',
+                'email': 'ivan@example.com',
+                'phone': '+79991234567',
+            },
         )
         self.assertRedirects(
             response,
