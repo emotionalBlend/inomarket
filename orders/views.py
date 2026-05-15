@@ -54,6 +54,15 @@ def order_create(request):
                 messages.error(request, str(e))
                 return render(request, 'orders/create.html', {'cart': cart, 'form': form})
     else:
-        form = OrderCreateForm()
+        initial = {}
+        if request.user.is_authenticated:
+            initial = {
+                'first_name': request.user.first_name,
+                'last_name':  request.user.last_name,
+                'email':      request.user.email,
+                'phone':      request.user.phone,
+                'address':    request.user.address,
+            }
+        form = OrderCreateForm(initial=initial)
 
     return render(request, 'orders/create.html', {'cart': cart, 'form': form})

@@ -14,7 +14,7 @@ class CustomRegisterForm(UserCreationForm):
         }),
         required=True
     )
-    
+
     last_name = forms.CharField(
         label="Фамилия",
         widget=forms.TextInput(attrs={
@@ -23,7 +23,7 @@ class CustomRegisterForm(UserCreationForm):
         }),
         required=True
     )
-    
+
     email = forms.EmailField(
         label="Email",
         widget=forms.EmailInput(attrs={
@@ -34,16 +34,11 @@ class CustomRegisterForm(UserCreationForm):
     )
 
     class Meta:
-        model = User  # Используем кастомную модель
-        fields = ('username', 'first_name', 'last_name', 'email', 'password1', 'password2')
-        
+        model = User
+        fields = ('first_name', 'last_name', 'email', 'password1', 'password2')
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        # Кастомизация стандартных полей
-        self.fields['username'].widget.attrs.update({
-            'class': 'form-control',
-            'placeholder': 'Придумайте логин'
-        })
         self.fields['password1'].widget.attrs.update({
             'class': 'form-control',
             'placeholder': 'Придумайте пароль'
@@ -57,7 +52,7 @@ class CustomRegisterForm(UserCreationForm):
 class ProfileForm(forms.ModelForm):
     class Meta:
         model = User
-        fields = ('first_name', 'last_name', 'email')
+        fields = ('first_name', 'last_name', 'email', 'phone', 'address')
 
         widgets = {
             'first_name': forms.TextInput(attrs={
@@ -70,8 +65,17 @@ class ProfileForm(forms.ModelForm):
             }),
             'email': forms.EmailInput(attrs={
                 'class': 'form-control',
-                'readonly': False,
                 'id': 'id_email'
+            }),
+            'phone': forms.TextInput(attrs={
+                'class': 'form-control',
+                'id': 'id_phone',
+                'placeholder': '+7 (XXX) XXX-XX-XX'
+            }),
+            'address': forms.TextInput(attrs={
+                'class': 'form-control',
+                'id': 'id_address',
+                'placeholder': 'Улица, дом, квартира'
             }),
         }
 

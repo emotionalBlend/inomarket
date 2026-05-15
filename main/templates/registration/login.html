@@ -16,13 +16,13 @@
 
                                 {% if form.errors %}
                                     <div class="alert alert-danger text-center" role="alert">
-                                        Неверное имя пользователя или пароль.
+                                        Неверный email или пароль.
                                     </div>
                                 {% endif %}
 
                                 <div class="form-outline mb-4" data-mdb-input-init>
-                                    <input type="text" name="username" id="id_username" class="form-control" required />
-                                    <label class="form-label" for="id_username">Имя пользователя</label>
+                                    <input type="email" name="username" id="id_username" class="form-control" required />
+                                    <label class="form-label" for="id_username">Email</label>
                                 </div>
 
                                 <div class="form-outline mb-4" data-mdb-input-init>

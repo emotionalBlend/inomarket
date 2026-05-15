@@ -17,27 +17,32 @@
             <div class="card-body">
               <form method="post">
                 {% csrf_token %}
-            
+
                 <div class="form-outline mb-4" data-mdb-input-init>
                   {{ form.first_name }}
                   <label class="form-label" for="id_first_name">Имя</label>
                 </div>
-            
+
                 <div class="form-outline mb-4" data-mdb-input-init>
                   {{ form.last_name }}
                   <label class="form-label" for="id_last_name">Фамилия</label>
                 </div>
-            
-                <div class="form-outline mb-4" data-mdb-input-init>
-                  <input type="text" value="{{ request.user.username }}" class="form-control" readonly>
-                  <label class="form-label">Логин (не подлежит изменению)</label>
-                </div>
-            
+
                 <div class="form-outline mb-4" data-mdb-input-init>
                   {{ form.email }}
                   <label class="form-label" for="id_email">E-mail</label>
                 </div>
-            
+
+                <div class="form-outline mb-4" data-mdb-input-init>
+                  {{ form.phone }}
+                  <label class="form-label" for="id_phone">Телефон</label>
+                </div>
+
+                <div class="form-outline mb-4" data-mdb-input-init>
+                  {{ form.address }}
+                  <label class="form-label" for="id_address">Адрес доставки</label>
+                </div>
+
                 <button type="submit" class="btn btn-primary w-100" data-mdb-ripple-init>
                   Сохранить изменения
                 </button>

@@ -3,7 +3,7 @@ from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from cart.cart import Cart
 from .forms import CustomRegisterForm, ProfileForm
-from main.models import Order
+from main.models import User, Order
 from django.contrib import messages
 
 
@@ -12,7 +12,14 @@ def register(request):
         form = CustomRegisterForm(request.POST)
         if form.is_valid():
             user = form.save(commit=False)
-            user.email = form.cleaned_data['email']
+            # Автоматически формируем username из email (часть до @)
+            base_username = form.cleaned_data['email'].split('@')[0]
+            username = base_username
+            suffix = 1
+            while User.objects.filter(username=username).exists():
+                username = f'{base_username}{suffix}'
+                suffix += 1
+            user.username = username
             user.save()
             login(request, user)
             return redirect('main:index')

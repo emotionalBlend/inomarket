@@ -18,8 +18,8 @@ class UserAdmin(BaseUserAdmin):
             'fields': ('username', 'email', 'password1', 'password2'),
         }),
     )
-    search_fields = ('username', 'first_name', 'last_name', 'email')
-    ordering = ('username',)
+    search_fields = ('email', 'first_name', 'last_name', 'username')
+    ordering = ('email',)
     filter_horizontal = ('groups', 'user_permissions',)
 
 admin.site.register(User, UserAdmin)

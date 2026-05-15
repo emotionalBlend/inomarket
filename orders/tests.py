@@ -77,7 +77,7 @@ class OrderCreateTest(TestCase):
             email='buyer@test.com',
             password='TestPass123!',
         )
-        self.client.login(username='buyer', password='TestPass123!')
+        self.client.login(username='buyer@test.com', password='TestPass123!')
         self._add_to_cart()
         self.client.post(reverse('orders:order_create'), ORDER_DATA)
         order = Order.objects.first()
